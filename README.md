@@ -36,8 +36,12 @@ refinery push     # extract new sessions from this repo and submit them
 - `refinery push` extracts and submits. Add `--dry-run` to classify locally without
   sending anything, or `--digests-only` to see what would be sent with no model call.
 
-Your raw transcripts never leave your machine — classification runs locally via your own
-`claude` CLI, and only scrubbed, distilled suggestions are uploaded.
+Your full transcripts never leave your machine — classification runs locally via your own
+`claude` CLI. Only distilled candidates are uploaded: a summary, a generalized rule, and
+(when your org allows it) 1–3 short verbatim quotes drawn **only from your own typed
+messages** — never code, file contents, or Claude's output. Quotes are secret-scrubbed,
+capped at three, and visible only within your org. An org admin can turn quote sharing
+off, in which case the collector strips them before they ever leave your machine.
 
 ## Update
 
